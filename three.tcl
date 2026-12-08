@@ -1,3 +1,4 @@
+#sudo apt-get install ns2 -y
 # Create a simulator object
 set ns [new Simulator]
 
