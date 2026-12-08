@@ -1,0 +1,53 @@
+Here is the fast, step-by-step cheat sheet to complete this Cisco Packet Tracer lab quickly. [1]
+
+Part 1: Build & Wire the Network
+
+1. Place Devices: Drag these 6 items onto the workspace:
+	• PC
+	• Laptop
+	• Wireless Router (WRT300N)
+	• Cable Modem
+	• Cloud (Internet)
+	• Server [1]
+2. Rename Devices: Click each device > Config tab > change Display Name to match the list above (rename Server to Cisco.com and Cloud to Internet). [1]
+3. Connect Cables:
+	• Copper Straight-Through: PC (FastEthernet0) → Wireless Router (Ethernet 1)
+	• Copper Straight-Through: Wireless Router (Internet) → Cable Modem (Port 1)
+	• Coaxial: Cable Modem (Port 0) → Internet Cloud (Coaxial7)
+	• Copper Straight-Through: Internet Cloud (Ethernet6) → Cisco.com Server (FastEthernet0) [1]
+
+Part 2: Configure Devices
+
+1. Wireless Router:
+	• Click GUI tab > Wireless > set Network Name (SSID) to HomeNetwork.
+	• Go to Setup tab > ensure DHCP Server is Enabled > set Static DNS 1 to 208.67.220.220 > click Save Settings. [1]
+2. Laptop (Switch to Wi-Fi):
+	• Physical tab > click the power button to turn it OFF.
+	• Drag the Ethernet module out to the left pane. Drag the WPC300N wireless module into the empty slot. Turn power back ON.
+	• Desktop tab > PC Wireless > Connect tab > select HomeNetwork > click Connect. [1]
+3. PC:
+	• Desktop tab > IP Configuration > select DHCP. (Confirm it gets a 192.168.0.x IP address). [1]
+4. Internet Cloud:
+	• Physical tab > verify it has both PT-CLOUD-NM-1CX and PT-CLOUD-NM-1CFE modules (if missing, power off, drag them in, power on).
+	• Config tab > Cable (under Connections) > set From Port to Coaxial7 and To Port to Ethernet6 > click Add.
+	• Click Ethernet6 (under Interface) > select Cable as the Provider Network. [1]
+5. Cisco.com Server:
+	• Services tab > DHCP > turn Service On. Enter:
+		• Pool Name: DHCPpool
+		• Default Gateway: 208.67.220.220
+		• DNS Server: 208.67.220.220
+		• Start IP: 208.67.220.1 | Subnet Mask: 255.255.255.0 | Max Users: 50
+		• Click Add.
+	• Services tab > DNS > turn DNS Service On. Enter:
+		• Name: Cisco.com | Type: A Record | Address: 208.67.220.220 > click Add.
+	• Config tab > Settings > select Static > set Gateway to 208.67.220.1 and DNS Server to 208.67.220.220.
+	• Config tab > FastEthernet0 > select Static > set IP Address to 208.67.220.220 and Subnet Mask to 255.255.255.0. [1]
+
+Part 3: Test & Save
+
+1. Verify: Open PC > Desktop > Command Prompt. Run these commands in order:
+	• ipconfig /release
+	• ipconfig /renew
+	• ping Cisco.com (You should get 4 replies—the first ping might time out while it finds the route, so run it twice if needed). [1]
+2. Save: Click File > Save As > save your .pkt file. [1]
+If you run into any errors (such as a failed ping or missing DHCP address), let me know which step or device is stuck so I can help you troubleshoot it quickly!
