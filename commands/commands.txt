@@ -1,0 +1,48 @@
+ip a
+ifconfig
+hostname -I
+ip route
+ip neigh
+
+ip addr show
+ip addr show eth0
+ip link show
+sudo ip link set eth0 up
+sudo ip link set eth0 down
+sudo ip addr flush dev eth0
+ip route
+ip route show default
+ip route get 8.8.8.8
+
+nslookup google.com
+dig google.com
+dig google.com +short
+dig google.com A
+dig google.com AAAA
+dig google.com MX
+dig google.com NS
+dig google.com TXT
+dig google.com SOA
+dig -x 8.8.8.8
+host google.com
+getent hosts google.com
+
+nmap 192.168.0.1
+nmap -sn 192.168.0.0/24
+nmap -p 21 192.168.0.100
+nmap -p 1-1000 192.168.0.100
+nmap -sT 192.168.0.100
+nmap -sU 192.168.0.100
+nmap -sV 192.168.0.100
+nmap -O 192.168.0.100
+
+whois google.com
+curl https://example.com
+wget https://example.com
+curl ifconfig.me
+ethtool eth0
+ip -s link
+iperf3 --version
+openssl version
+openssl s_client -connect example.com:443
+

@@ -1,0 +1,19 @@
+
+sudo apt update
+
+sudo apt install vsftpd -y
+
+sudo nano /etc/vsftpd.conf
+
+sudo service vsftpd start
+
+sudo service vsftpd restart
+
+
+
+
+
+
+sudo apt install ftp -y
+
+ftp server_ip

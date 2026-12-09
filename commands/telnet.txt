@@ -1,0 +1,17 @@
+sudo apt update
+
+sudo apt install telnetd -y
+sudo apt install openbsd-inetd -y
+
+sudo nano /etc/inetd.conf
+
+sudo service openbsd-inetd start
+
+
+
+
+
+
+sudo apt install telnet -y
+
+telnet server_ip
